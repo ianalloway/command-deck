@@ -38,12 +38,14 @@ function ProductStatus({ product, onStatusChange }) {
   const [status, setStatus] = useState('checking')
   
   useEffect(() => {
-    setStatus('checking')
     fetch(product.url, { mode: 'no-cors' })
-      .then(() => setStatus('online'))
-      .catch(() => setStatus('offline'))
-      .finally(() => onStatusChange(product.name, status))
-  }, [])
+      .then(() => 'online')
+      .catch(() => 'offline')
+      .then((result) => {
+        setStatus(result)
+        onStatusChange?.(product.name, result)
+      })
+  }, [product.url, product.name, onStatusChange])
   
   const statusColors = {
     checking: 'text-yellow-500',
